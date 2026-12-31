@@ -179,7 +179,7 @@ events:{onReady(){lista=true;if(pedido)video.playVideo()},
 onStateChange(e){if(e.data===1)alSonar();else if(e.data===2&&empezado&&!sinMusica)mover(false)},
 onError(){ofrecerSinMusica('La música no está disponible ahora')}}})};
 $('empezar').onclick=()=>{if(sinMusica)return arrancar();pedido=true;$('empezar').disabled=true;$('empezar').textContent='Preparando la música…';if(lista)video.playVideo();
-const vigia=setInterval(()=>{if(empezado)clearInterval(vigia);else if(lista&&video.getPlayerState()===-1&&video.getCurrentTime()>.3){/* anuncio previo de YouTube */clearInterval(vigia);clearTimeout(espera);$('empezar').textContent='Un momento…';$('aviso').textContent='Tras un breve anuncio de YouTube, empieza la canción'}},300);
+const vigia=setInterval(()=>{if(empezado)clearInterval(vigia);else if(lista&&video.getPlayerState()===-1&&video.getCurrentTime()>.3){/* anuncio previo de YouTube */clearInterval(vigia);clearTimeout(espera);$('empezar').textContent='Un momento…';$('aviso').textContent='La canción empieza tras el anuncio de YouTube; si puedes, sáltalo'}},300);
 espera=setTimeout(()=>ofrecerSinMusica(lista?'Para escucharla, toca ▶ en el vídeo':'La música no está disponible ahora'),6000)};
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=()=>ofrecerSinMusica('La música no está disponible ahora');document.body.append(api);
 }
