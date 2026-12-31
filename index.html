@@ -171,7 +171,7 @@ const $=i=>document.getElementById(i),raiz=document.documentElement;
 let video,lista=false,pedido=false,empezado=false,sinMusica=false,espera;
 const mover=si=>{raiz.classList.toggle('viaje',si);const r=raiz.getAnimations()[0];si?r.play():r.pause()};
 const arrancar=()=>{clearTimeout(espera);if(!empezado){empezado=true;$('inicio').classList.add('fuera')}mover(true)};
-const alSonar=()=>{if(video.getPlayerState()!==1)return;video.getCurrentTime()>0?arrancar():setTimeout(alSonar,100)};
+const alSonar=()=>{if(video.getPlayerState()!==1)return;if(video.getCurrentTime()>0){sinMusica=false;arrancar()}else setTimeout(alSonar,100)};
 const ofrecerSinMusica=t=>{if(empezado)return;sinMusica=true;$('empezar').disabled=false;$('empezar').textContent='Empezar sin música';$('aviso').textContent=t};
 window.onYouTubeIframeAPIReady=()=>{video=new YT.Player('video',{host:'https://www.youtube-nocookie.com',videoId:CANCION,width:'100%',height:'100%',
 playerVars:{playsinline:1,rel:0,loop:1,playlist:CANCION},
@@ -179,6 +179,7 @@ events:{onReady(){lista=true;if(pedido)video.playVideo()},
 onStateChange(e){if(e.data===1)alSonar();else if(e.data===2&&empezado&&!sinMusica)mover(false)},
 onError(){ofrecerSinMusica('La música no está disponible ahora')}}})};
 $('empezar').onclick=()=>{if(sinMusica)return arrancar();pedido=true;$('empezar').disabled=true;$('empezar').textContent='Preparando la música…';if(lista)video.playVideo();
+const vigia=setInterval(()=>{if(empezado)clearInterval(vigia);else if(lista&&video.getPlayerState()===-1&&video.getCurrentTime()>.3){/* anuncio previo de YouTube */clearInterval(vigia);clearTimeout(espera);$('empezar').textContent='Un momento…';$('aviso').textContent='Tras un breve anuncio de YouTube, empieza la canción'}},300);
 espera=setTimeout(()=>ofrecerSinMusica(lista?'Para escucharla, toca ▶ en el vídeo':'La música no está disponible ahora'),6000)};
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=()=>ofrecerSinMusica('La música no está disponible ahora');document.body.append(api);
 }
