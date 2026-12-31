@@ -24,6 +24,17 @@ p+p+p{animation-delay:42s}
 @keyframes sale{to{opacity:0}}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){path{animation:none}p{animation-name:luz}@keyframes luz{from{opacity:0}}p,p+p,p+p+p{animation-delay:14s}}
+/* Antes del toque inicial todo espera; al pausar el vídeo, el viaje se detiene con él */
+html:not(.viaje) :is(svg,path,p){animation-play-state:paused}
+#inicio{position:fixed;left:7vw;right:7vw;top:0;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;color:#5b2a63;font:italic 500 21px/1.3 'Cormorant Garamond',Georgia,serif;transition:opacity 1.2s}
+#inicio.fuera{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+#inicio button{font:inherit;font-size:25px;color:#fff6ee;background:#7d3563;border:0;border-radius:40px;padding:13px 34px 15px;cursor:pointer}
+#inicio button:focus-visible{outline:3px solid #fff6ee;outline-offset:3px}
+/* YouTube pide que su reproductor esté a la vista y mida al menos 200 px */
+#musica{position:fixed;right:max(16px,calc(50% - 178px));bottom:16px;width:min(356px,100vw - 32px);height:200px;border-radius:14px;overflow:hidden;background:#2b3563;box-shadow:0 0 0 1px #fff3e640,0 10px 30px #1c245055}
+#musica iframe{display:block;width:100%;height:100%;border:0}
+@media(min-width:900px){#musica{right:24px;bottom:24px}}
+@media(max-height:480px){#musica{right:12px;bottom:12px;width:200px}}
 </style>
 </head>
 <body>
@@ -32,6 +43,8 @@ p+p+p{animation-delay:42s}
 <linearGradient id="g" x2="1" y2=".4"><stop stop-color="#5b2a63"/><stop offset=".55" stop-color="#8c3563"/><stop offset="1" stop-color="#a94b62"/></linearGradient>
 <path pathLength="1" d="M151 82c45 19 88 43 136 53 176 36 207-143 17-125-59 5-111 31-153 72zM145 89c-34 37-57 82-70 131-36 129-3 320 151 351 33 6 69 6 100-7 81-35 49-127-41-129-28 0-55 8-79 22-1-2-2-3-2-5 19-11 41-19 63-22 48-7 116 12 114 72 0 18-8 34-20 47-26 25-65 34-100 34-184-1-239-191-202-343 14-57 41-110 81-154-14-5-28-11-42-12-47-6-85 20-89 67-17 10-5-22-2-27 4-8 9-15 15-21 35-34 82-29 124-13 45-44 101-72 163-79 195-19 163 167-13 142-54-7-102-32-151-54zM301 186c8 24-25 18-38 17-9 0-18-1-27-2-1 61-3 122-5 182-7 1-15 4-22 3 3-62 5-124 5-186-35-1-54-6-54 37-3 0-6 0-9 0 0-11-3-34 5-43 3-4 7-6 11-6 13-2 27 0 40 0 30 1 65 3 94-2zM297 315c16-1 53-5 52-28-2-28-46-25-52 28zM297 323c0 43 33 68 68 34 5 2 5 4 2 8-47 59-119-4-79-73 7-12 17-22 30-28 17-8 54-6 53 21 0 30-52 35-74 38zM517 324c-13 1-28 2-39 9-24 15-9 57 21 28 10-10 16-23 18-37zM566 372c1 1 2 2 3 3-27 26-58 8-52-27-9 12-15 25-28 34-47 31-80-64 28-65 2-10 4-22 0-31-10-29-63-17-39 16-1 1-1 1-1 1-26 12-33-20-3-36 12-6 27-9 40-7 50 9 2 97 30 114 7 5 16 1 22-2zM779 368c1 2 2 3 2 5-8 6-19 11-30 13-4 1-9 2-13 0-21-15 13-111-17-106-8 1-14 10-18 16-17 25-25 57-27 87-6 1-13 3-19 3 0-16 7-82 3-95-1-5-4-10-10-10-20-2-37 51-41 65-3 12-5 25-6 37-6 1-13 3-19 3 2-24 3-48 4-72 0-11 2-23 0-33 0-3-1-5-3-7-5-4-16 1-22 2 0-2-1-4-1-6 8-3 39-16 44-5 3 6 2 14 1 20-1 17-2 35-4 52 7-18 12-37 22-53 7-11 17-22 31-24 33-3 22 58 20 77 9-23 15-50 33-67 7-7 17-13 27-10 37 9 1 98 18 111 7 5 19 0 25-3zM840 271c-41 1-43 105 3 105 41 0 43-105-3-105zM849 259c70 1 54 130-16 129-69 0-53-129 16-129zM936 492c-46-18-90-42-139-49-159-24-192 116-73 146 28 7 58 6 86 0 54-13 98-49 126-97zM948 487c13 5 26 10 40 12 49 6 83-21 90-68 6-4 8 0 8 6-1 12-7 24-15 34-31 41-83 39-127 24-33 53-84 91-146 102-28 5-56 4-83-2-131-32-78-187 96-157 46 8 87 28 130 46 25-49 34-105 32-160-2-72-24-154-83-200-16-12-33-21-53-26-42-10-103 0-115 50-5 23 4 47 23 60 37 27 91 14 127-7 2 2 2 3 3 5-38 22-93 35-134 11-21-12-33-37-28-62 10-56 75-73 124-64 20 3 39 11 56 23 64 43 89 128 91 202 2 59-8 119-36 171z"/>
 </svg>
+<div id="inicio"><button id="empezar">Toca para empezar</button><span id="aviso" role="status">Con sonido, mejor con auriculares</span></div>
+<div id="musica"><div id="video"></div></div>
 <!-- POEMA: cambia aquí las tres frases -->
 <section>
 <p>Más allá de lo que miras, hay una voz sin tiempo.</p>
@@ -44,7 +57,7 @@ const VIAJE=36;      // segundos que dura el recorrido
 const PULSO=60/66;   // un latido lento, cercano al de una balada de piano
 const c=document.querySelector('canvas'),g=c.getContext('2d'),sin=Math.sin,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const reloj=document.documentElement.animate([{},{}],{duration:1e9});
+const reloj=document.documentElement.animate([{},{}],{duration:1e9});reloj.pause();
 let semilla=11;const az=()=>(semilla=semilla*16807%2147483647)/2147483647;
 const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),suave=x=>(x=lim(x),x*x*(3-2*x));
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
@@ -79,7 +92,7 @@ const brillos=Array.from({length:150},()=>({z:az()*(FIN+26),x:az()*2-1,s:az()*7}
 const estrellas=Array.from({length:90},()=>[az(),az(),az()]);
 const faroles=Array.from({length:15},(_,i)=>({z:FIN+3.2+az()*13,x:(az()*2-1)*(2+i*.35),s:az()*7}));
 const colores=['#f7c6cf','#fbe0c2','#d9c8ec','#fff1ea'];
-let petalos=[],ondas=[],antes=0;
+let petalos=[],ondas=[],antes=0,primera=true;
 const petalo=(x,y,u,v)=>petalos.push({x,y,u,v,z:.35+Math.random()*.75,s:Math.random()*7,c:colores[Math.random()*4|0]});
 
 const medir=()=>{D=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;hz=H*.6;F=H*.42;if(still)pintar()};
@@ -87,10 +100,11 @@ const halo=(x,y,r,col,o)=>{if(r<=0||o<=0)return;const b=g.createRadialGradient(x
 const estela=(x,col,o,T)=>{if(o<=0)return;g.fillStyle=rgb(col);for(let i=0;i<34;i++){const k=i/34,y=hz+2+(H-hz)*k**1.5,w=(8+W*.09*k)*(.55+.45*sin(i*2.4+T*1.1));g.globalAlpha=o*(1-k)*(.5+.3*sin(i*1.7-T*.9));g.beginPath();g.ellipse(x+sin(i*1.3+T*.6)*(2+9*k),y,w,1+1.8*k,0,0,TAU);g.fill()}g.globalAlpha=1};
 
 function pintar(){
-let T=reloj.currentTime/1e3;
-if(still)T=T<12?0:60;
+// V: segundos de viaje. T: tiempo propio del agua y la brisa, que nunca se detiene
+let V=reloj.currentTime/1e3,T=performance.now()/1e3;
+if(still){V=V<12?0:60;T=V}
 const dt=lim(T-antes,0,.05)*60;antes=T;
-const u=suave(T/VIAJE),cam=FIN*u,noche=suave((u-.45)/.5),n=noche;
+const u=suave(V/VIAJE),cam=FIN*u,noche=suave((u-.45)/.5),n=noche;
 const pulso=Math.exp(-2.2*(T/PULSO%1)),giro=(eje(cam+.5)-eje(cam-.5))*.75,X0=eje(cam);
 const px=(x,z)=>W/2+(x-X0-giro*(z-cam))*F/(z-cam),py=z=>hz+F/(z-cam);
 const [c0,c1,c2]=cielo.map(f=>f(u));
@@ -137,16 +151,36 @@ for(const f of faroles){const d=f.z-cam;if(d<1||d>30||!n)continue;const x=px(f.x
 halo(x,y-r,r*6,[255,208,164],.5*o);g.fillStyle=rgb([255,232,200],o);g.beginPath();g.ellipse(x,y-r,r*.75,r,0,0,TAU);g.fill();g.fillStyle=rgb([255,214,176],.35*o);g.beginPath();g.ellipse(x,y+r*1.5,r*.5,r*1.5,0,0,TAU);g.fill()}
 // Pétalos
 petalos=petalos.filter(p=>p.y<H+20&&p.x<W+40);
-while(petalos.length<16)petalo(Math.random()*W*1.1-W*.1,antes<.1||still?Math.random()*H:-20-Math.random()*H*.5,0,0);
+while(petalos.length<16)petalo(Math.random()*W*1.1-W*.1,primera||still?Math.random()*H:-20-Math.random()*H*.5,0,0);
 for(const p of petalos){p.u*=.97**dt;p.v*=.97**dt;p.x+=dt*(p.u+.18+sin(T*.7+p.s)*.3);p.y+=dt*(p.v+.42*p.z);
 g.save();g.translate(p.x,p.y);g.rotate(p.s+T*.25);g.scale(7*p.z*(.35+.65*Math.abs(sin(T*.6+p.s))),9.5*p.z);g.globalAlpha=(.35+.5*p.z)*(1-.45*n);g.fillStyle=p.c;
 g.beginPath();g.moveTo(0,1);g.bezierCurveTo(-1.3,.3,-1,-1.1,0,-.75);g.bezierCurveTo(1,-1.1,1.3,.3,0,1);g.fill();g.restore()}
-g.globalAlpha=1}
+g.globalAlpha=1;primera=false}
 
 onresize=medir;
-onpointerdown=e=>{if(still)return;const T=reloj.currentTime/1e3;if(e.clientY>hz+8&&ondas.length<12)ondas.push({x:e.clientX,y:e.clientY,t:T});for(let i=0;i<7&&petalos.length<90;i++)petalo(e.clientX,e.clientY,Math.random()*4-2,Math.random()*4-3)};
+onpointerdown=e=>{if(still)return;const T=performance.now()/1e3;if(e.clientY>hz+8&&ondas.length<12)ondas.push({x:e.clientX,y:e.clientY,t:T});for(let i=0;i<7&&petalos.length<90;i++)petalo(e.clientX,e.clientY,Math.random()*4-2,Math.random()*4-3)};
 medir();
 if(still)setInterval(pintar,1e3);else(function ciclo(){pintar();requestAnimationFrame(ciclo)})();
+}
+</script>
+<script>
+{
+// Música: reproductor oficial de YouTube. El viaje arranca cuando la canción empieza a sonar.
+const CANCION='7maJOI3QMu0';
+const $=i=>document.getElementById(i),raiz=document.documentElement;
+let video,lista=false,pedido=false,empezado=false,sinMusica=false,espera;
+const mover=si=>{raiz.classList.toggle('viaje',si);const r=raiz.getAnimations()[0];si?r.play():r.pause()};
+const arrancar=()=>{clearTimeout(espera);if(!empezado){empezado=true;$('inicio').classList.add('fuera')}mover(true)};
+const alSonar=()=>{if(video.getPlayerState()!==1)return;video.getCurrentTime()>0?arrancar():setTimeout(alSonar,100)};
+const ofrecerSinMusica=t=>{if(empezado)return;sinMusica=true;$('empezar').disabled=false;$('empezar').textContent='Empezar sin música';$('aviso').textContent=t};
+window.onYouTubeIframeAPIReady=()=>{video=new YT.Player('video',{host:'https://www.youtube-nocookie.com',videoId:CANCION,width:'100%',height:'100%',
+playerVars:{playsinline:1,rel:0,loop:1,playlist:CANCION},
+events:{onReady(){lista=true;if(pedido)video.playVideo()},
+onStateChange(e){if(e.data===1)alSonar();else if(e.data===2&&empezado&&!sinMusica)mover(false)},
+onError(){ofrecerSinMusica('La música no está disponible ahora')}}})};
+$('empezar').onclick=()=>{if(sinMusica)return arrancar();pedido=true;$('empezar').disabled=true;$('empezar').textContent='Preparando la música…';if(lista)video.playVideo();
+espera=setTimeout(()=>ofrecerSinMusica(lista?'Para escucharla, toca ▶ en el vídeo':'La música no está disponible ahora'),6000)};
+const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=()=>ofrecerSinMusica('La música no está disponible ahora');document.body.append(api);
 }
 </script>
 </body>
